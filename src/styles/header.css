@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Header — Standard horizontal bar + mega-menu dropdowns
+   Visual style: Dark Contrast Nav Band (two dark tones give it construction)
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--c-ink);
+}
+
+/* ---- Wordmark ------------------------------------------------------------ */
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex: none;
+}
+
+.wordmark__fm {
+  position: relative;
+  font-size: 1.42rem;
+  font-weight: var(--fw-display);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  padding-bottom: 6px;
+}
+
+.wordmark__lume {
+  --lume-w: 100%;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+.wordmark__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 0.7rem;
+  border-left: 1px solid var(--rule-dark);
+}
+
+.wordmark__line1 {
+  font-size: 0.82rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.wordmark__line2 {
+  font-size: 0.5625rem;
+  letter-spacing: 0.17em;
+  opacity: 0.55;
+}
+
+.wordmark--dark { color: var(--t-on-dark); }
+.wordmark--light { color: var(--c-ink); }
+.wordmark--light .wordmark__text { border-left-color: var(--rule-light); }
+
+.wordmark--lg .wordmark__fm { font-size: 1.85rem; }
+.wordmark--lg .wordmark__line1 { font-size: 0.95rem; }
+
+/* ---- Utility rail -------------------------------------------------------- */
+
+.utilbar {
+  background: var(--c-ink-2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  height: 38px;
+  overflow: hidden;
+  transition: height var(--dur-hover) var(--ease-out), opacity var(--dur-hover) var(--ease-out);
+}
+
+.site-header.is-condensed .utilbar {
+  height: 0;
+  opacity: 0;
+  border-bottom-color: transparent;
+}
+
+.utilbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-4);
+  height: 38px;
+}
+
+.utilbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fs-micro);
+  color: var(--t-on-dark-soft);
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+.utilbar__item svg { color: var(--c-accent); }
+.utilbar__item:hover { color: var(--t-on-dark); }
+.utilbar__item--static { cursor: default; }
+
+.utilbar__sep {
+  width: 1px;
+  height: 13px;
+  background: var(--rule-dark);
+}
+
+/* ---- Nav bar ------------------------------------------------------------- */
+
+.navbar { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+
+.navbar__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--s-4);
+  height: 74px;
+  transition: height var(--dur-hover) var(--ease-out);
+}
+
+.site-header.is-condensed .navbar__inner { height: 64px; }
+
+.nav { justify-self: center; }
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.7vw, 1.6rem);
+}
+
+.nav__item { position: relative; }
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding-block: 0.4rem;
+  font-size: 0.815rem;
+  font-weight: var(--fw-med);
+  letter-spacing: 0.015em;
+  color: var(--t-on-dark-soft);
+  transition: color var(--dur-micro) var(--ease-out);
+  white-space: nowrap;
+}
+
+.nav__item:hover > .nav__link,
+.nav__link:focus-visible { color: var(--t-on-dark); }
+
+.nav__chev { transition: transform var(--dur-micro) var(--ease-out); }
+.nav__item--has-menu:hover .nav__chev { transform: rotate(180deg); }
+
+.navbar__cta { justify-self: end; }
+.navbar__cta-label--short { display: none; }
+
+/* ---- Mega menu ----------------------------------------------------------- */
+
+.megamenu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out),
+    visibility 0s linear var(--dur-micro);
+}
+
+.megamenu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.megamenu::before {
+  content: "";
+  position: absolute;
+  inset: -14px 0 auto 0;
+  height: 14px;
+}
+
+.megamenu__inner {
+  background: var(--c-ink-2);
+  border: 1px solid var(--c-ink-4);
+  border-top: 2px solid var(--c-accent);
+  padding: var(--s-5) var(--s-5) var(--s-4);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.8);
+}
+
+.megamenu__label {
+  color: var(--t-on-dark-faint);
+  margin-bottom: var(--s-4);
+}
+
+.megamenu__list {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(168px, 1fr));
+  gap: 2px var(--s-7);
+}
+
+/* Column stagger: items reveal left-to-right as the panel settles. */
+.megamenu__list li {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+
+.megamenu.is-open .megamenu__list li {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(28ms * var(--i));
+}
+
+.megamenu__link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0;
+  font-size: 0.8125rem;
+  color: var(--t-on-dark-soft);
+  transition: color var(--dur-micro) var(--ease-out);
+  white-space: nowrap;
+}
+
+.megamenu__tick {
+  width: 10px;
+  height: 1px;
+  background: var(--c-ink-4);
+  flex: none;
+  transition:
+    width var(--dur-micro) var(--ease-quart),
+    background-color var(--dur-micro) var(--ease-out);
+}
+
+.megamenu__link:hover { color: var(--t-on-dark); }
+.megamenu__link:hover .megamenu__tick { width: 18px; background: var(--c-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .megamenu,
+  .megamenu__list li,
+  .megamenu__tick,
+  .utilbar,
+  .navbar__inner { transition: none; }
+  .megamenu.is-open .megamenu__list li { transition-delay: 0s; }
+}
+
+/* ---- Below 1180px the centred nav runs out of room ----------------------- */
+
+@media (max-width: 1180px) {
+  .nav__list { gap: 0.7rem; }
+  .nav__link { font-size: 0.775rem; }
+  .navbar__cta-label { display: none; }
+  .navbar__cta-label--short { display: inline; }
+}
+
+/* ---- Mobile: no hamburger — the bar reduces to wordmark + click-to-call --- */
+
+@media (max-width: 900px) {
+  .utilbar__inner { justify-content: center; }
+  .utilbar__item:not(:first-child),
+  .utilbar__sep { display: none; }
+
+  .navbar__inner { grid-template-columns: 1fr auto; height: 62px; }
+  .site-header.is-condensed .navbar__inner { height: 58px; }
+  .nav { display: none; }
+
+  .wordmark__line2 { display: none; }
+  .navbar__cta { padding: 0.72rem 1.05rem; }
+}
+
+/* Phone: trim the header chrome so the hero keeps its above-the-fold budget. */
+@media (max-width: 560px) {
+  .utilbar, .utilbar__inner { height: 32px; }
+  .navbar__inner { height: 54px; }
+  .site-header.is-condensed .navbar__inner { height: 52px; }
+  .wordmark__fm { font-size: 1.2rem; }
+  .wordmark__line1 { font-size: 0.6rem; letter-spacing: 0.04em; }
+  .wordmark__text { padding-left: 0.5rem; }
+  .navbar__cta { padding: 0.6rem 0.85rem; font-size: 0.76rem; }
+}
+
+/* The nav CTA sits on a dark band already — it needs less bloom than the hero. */
+.navbar__cta { box-shadow: none; }
+.navbar__cta:hover { box-shadow: 0 8px 20px -12px rgba(144, 190, 4, 0.9); }

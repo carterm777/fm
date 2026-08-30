@@ -1,0 +1,1046 @@
+/* ==========================================================================
+   Sections — trust badges, CTA bands, why-us, services, coverage, story, FAQ
+   Every section sets its rhythm through --sec-pt / --sec-pb only.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   TRUST BADGES — Certification badge wall, badge/seal bold treatment.
+   A dark plinth fused to the underside of the hero.
+   -------------------------------------------------------------------------- */
+
+.badges {
+  position: relative;
+  background: var(--c-ink-2);
+  color: var(--t-on-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.badges__grid {
+  --rcp-line: rgba(255, 255, 255, 0.04);
+  --rcp-size: 44px;
+  --rcp-mask: linear-gradient(to bottom, transparent, #000 50%, transparent);
+}
+
+.badges__list {
+  --badge-pad: clamp(0.85rem, 2vw, 1.75rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Bleeding by exactly one pad keeps all four cells identically padded while
+     the first badge's icon still lines up with the page gutter. */
+  margin-inline: calc(-1 * var(--badge-pad));
+}
+
+.badges__item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: clamp(1.25rem, 2.6vw, 1.85rem) var(--badge-pad);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.badges__item:first-child { border-left: 0; }
+
+/* Equal size, equal stroke, equal padding on all four — the wall only reads
+   as curated if no badge is visually larger than its neighbours. */
+.badges__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid rgba(144, 190, 4, 0.35);
+  border-radius: var(--radius);
+  background: var(--c-accent-wash);
+  color: var(--c-accent);
+  transition:
+    background-color var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out);
+}
+
+.badges__item:hover .badges__icon {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: var(--c-ink);
+}
+
+.badges__label {
+  font-size: 0.815rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--t-on-dark);
+}
+
+@media (max-width: 900px) {
+  .badges__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .badges__item {
+    padding-block: 1.05rem;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .badges__item:nth-child(-n + 2) { border-top: 0; }
+  .badges__item:nth-child(even) { border-left: 1px solid rgba(255, 255, 255, 0.08); }
+  .badges__icon { width: 38px; height: 38px; }
+  .badges__label { font-size: 0.75rem; }
+}
+
+@media (max-width: 480px) {
+  .badges__list { grid-template-columns: minmax(0, 1fr); }
+  .badges__item:nth-child(even) { border-left: 0; }
+  .badges__item:nth-child(2) { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+}
+
+/* --------------------------------------------------------------------------
+   CTA BANDS — one ask, three intensities
+   -------------------------------------------------------------------------- */
+
+.ctaband { position: relative; overflow: hidden; }
+
+.ctaband__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-6);
+  padding-block: clamp(1.4rem, 3vw, 2.1rem);
+}
+
+.ctaband__kicker { margin-bottom: 0.5rem; opacity: 0.6; }
+
+.ctaband__line {
+  font-size: clamp(1.02rem, 1.6vw, 1.32rem);
+  font-weight: var(--fw-bold);
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+  max-width: 34ch;
+}
+
+.ctaband__actions { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 1.9rem); }
+
+.ctaband__tel {
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  font-weight: var(--fw-display);
+  letter-spacing: -0.03em;
+}
+
+/* -- edge: the quiet one. Accent appears only as a structural edge block. -- */
+
+.ctaband--edge { background: var(--c-paper); color: var(--c-ink); }
+
+.ctaband--edge::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--c-accent);
+}
+
+.ctaband--edge .ctaband__inner {
+  border-block: 1px solid var(--rule-light);
+}
+
+.ctaband--edge .ctaband__kicker { color: var(--c-accent-deep); opacity: 1; }
+.ctaband--edge .ctaband__tel { color: var(--c-ink); }
+
+/* -- dark: cinematic, over conduit texture, panning very slowly ------------ */
+
+.ctaband--dark { background: var(--c-ink); color: var(--t-on-dark); }
+
+.ctaband__bg { position: absolute; inset: -4% -6%; }
+
+.ctaband__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  animation: band-pan 34s ease-in-out infinite alternate;
+}
+
+@keyframes band-pan {
+  from { transform: translate3d(-1.6%, 0, 0) scale(1.05); }
+  to   { transform: translate3d(1.6%, -1%, 0) scale(1.09); }
+}
+
+.ctaband__wash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(92deg, rgba(17, 17, 17, 0.94) 6%, rgba(17, 17, 17, 0.42) 58%, rgba(17, 17, 17, 0.86) 100%);
+}
+
+.ctaband--dark .ctaband__inner { padding-block: clamp(2.2rem, 4.6vw, 3.4rem); }
+.ctaband--dark .ctaband__kicker { color: var(--c-accent); opacity: 1; }
+.ctaband--dark .ctaband__tel { color: var(--t-on-dark); }
+
+/* -- flood: the page's single full-accent moment --------------------------- */
+
+.ctaband--flood { background: var(--c-accent); color: var(--c-ink); }
+.ctaband--flood .ctaband__kicker { color: var(--c-ink); opacity: 0.78; }
+.ctaband--flood .ctaband__tel { color: var(--c-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaband__bg img { animation: none; transform: scale(1.05); }
+}
+
+@media (max-width: 720px) {
+  .ctaband__inner { flex-direction: column; align-items: flex-start; }
+  .ctaband__actions { flex-direction: column; align-items: flex-start; gap: var(--s-3); width: 100%; }
+  .ctaband__actions .btn { width: 100%; }
+  .ctaband--edge .ctaband__inner { padding-left: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Shared: the label rail
+   -------------------------------------------------------------------------- */
+
+.rail { position: sticky; top: 118px; }
+
+@media (max-width: 900px) {
+  .rail { position: static; }
+}
+
+/* --------------------------------------------------------------------------
+   WHY US — icon + blurb grid, underline accent rule treatment.
+   Deliberately not boxed: the only card grid on the page is the services list.
+   -------------------------------------------------------------------------- */
+
+.why { background: var(--c-white); overflow: hidden; }
+
+.why__texture {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(46%, 620px);
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      -66deg,
+      rgba(17, 17, 17, 0.045) 0 1px,
+      transparent 1px 22px
+    );
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 100% 40%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 100% 40%, #000 0%, transparent 78%);
+}
+
+.why__body { position: relative; }
+
+.why__h2 { max-width: 18ch; margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+.why__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.6vw, 3rem) clamp(2rem, 4.4vw, 4rem);
+}
+
+.why__item { position: relative; padding-top: var(--s-5); }
+
+.why__rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--rule-light);
+  overflow: hidden;
+}
+
+/* Sequential line draw: the accent segment sweeps across as the item lands. */
+.why__rule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 620ms var(--ease-quart);
+  transition-delay: calc(var(--d, 0ms) + 260ms);
+}
+
+.why__item[data-shown="true"] .why__rule::after { transform: scaleX(0.34); }
+.why__item:hover .why__rule::after { transform: scaleX(1); transition-delay: 0ms; }
+
+.why__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: var(--s-4);
+  color: var(--c-ink);
+  border: 1px solid var(--rule-light-strong);
+  border-radius: var(--radius);
+  transition:
+    color var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out);
+}
+
+.why__item:hover .why__icon {
+  color: var(--c-accent-deep);
+  border-color: var(--c-accent);
+  background: var(--c-accent-wash);
+}
+
+.why__title { margin-bottom: var(--s-2); }
+
+.why__body-text {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--t-on-light-soft);
+  max-width: 42ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why__rule::after { transition: none; }
+}
+
+@media (max-width: 700px) {
+  .why__list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --------------------------------------------------------------------------
+   SERVICES — featured spotlight + secondary bordered cards
+   -------------------------------------------------------------------------- */
+
+.services { background: var(--c-paper); }
+
+.services__h2 { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+/* -- Spotlight: editorial spread, image bleeding out of the content column -- */
+
+.spot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 3.25rem);
+  align-items: center;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.spot__media {
+  position: relative;
+  /* Bleeds left, past the rail and out of the container. */
+  margin-left: calc(-1 * (var(--rail) + clamp(1.5rem, 4vw, 3.5rem) + var(--gutter)));
+  overflow: hidden;
+}
+
+.spot__media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 900ms var(--ease-out);
+}
+
+.spot:hover .spot__media img { transform: scale(1.035); }
+
+.spot__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.08);
+  pointer-events: none;
+}
+
+.spot__flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--c-accent-deep);
+  margin-bottom: var(--s-4);
+}
+
+.spot__title {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: var(--fw-display);
+  letter-spacing: var(--tr-display);
+  line-height: 1.02;
+  margin-bottom: var(--s-4);
+}
+
+.spot__lead {
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+  font-weight: var(--fw-med);
+  margin-bottom: var(--s-3);
+}
+
+.spot__detail {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--t-on-light-soft);
+  max-width: 46ch;
+  margin-bottom: var(--s-5);
+}
+
+.spot__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  color: var(--c-ink);
+}
+
+.spot__link svg { transition: transform var(--dur-micro) var(--ease-out); }
+.spot__link:hover svg { transform: translate(2px, -2px); }
+
+/* -- Secondary services: bordered cards with icon headers ------------------ */
+
+.svc__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule-light);
+  border: 1px solid var(--rule-light);
+}
+
+.svc {
+  --svc-y: 0px;
+  position: relative;
+  background: var(--c-white);
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  transform: translateY(var(--svc-y));
+  transition:
+    transform var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out);
+}
+
+.svc::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-hover) var(--ease-quart);
+}
+
+.svc:hover {
+  --svc-y: -4px;
+  box-shadow: var(--sh-lift);
+  z-index: 2;
+}
+
+.svc:hover::before { transform: scaleX(1); }
+
+.svc__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--s-4);
+  border: 1px solid var(--rule-light-strong);
+  border-radius: var(--radius);
+  color: var(--c-ink);
+  transition: color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
+}
+
+.svc:hover .svc__icon { color: var(--c-accent-deep); border-color: var(--c-accent); }
+
+.svc__title { margin-bottom: var(--s-2); }
+
+.svc__body {
+  font-size: 0.885rem;
+  line-height: 1.6;
+  color: var(--t-on-light-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc, .svc::before, .spot__media img { transition: none; }
+  .svc:hover { --svc-y: 0px; }
+  .spot:hover .spot__media img { transform: none; }
+}
+
+@media (max-width: 1000px) {
+  .spot { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .spot__media { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
+  .svc__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .svc__list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --------------------------------------------------------------------------
+   COVERAGE — service-area grid inside an editorial photo-led block
+   -------------------------------------------------------------------------- */
+
+.coverage { background: var(--c-white); }
+
+.coverage__intro { margin-bottom: clamp(1.75rem, 3.4vw, 2.75rem); }
+.coverage__lede { max-width: 56ch; margin-top: var(--s-4); }
+
+.coverage__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  /* Centred, not top-aligned: the photo is taller than the area panel, and
+     hanging the panel off the top leaves a hole under it. */
+  align-items: center;
+}
+
+/* Framed photo insert: a real mat, plus a hairline frame that draws itself. */
+.coverage__figure {
+  position: relative;
+  background: var(--c-paper-2);
+  padding: clamp(0.75rem, 1.5vw, 1.1rem);
+}
+
+.coverage__figure img {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+
+.coverage__frame {
+  position: absolute;
+  inset: clamp(0.4rem, 0.8vw, 0.55rem);
+  pointer-events: none;
+  border: 1px solid var(--c-accent);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 760ms var(--ease-quart);
+  transition-delay: 620ms;
+}
+
+.coverage__figure[data-shown="true"] .coverage__frame { clip-path: inset(0 0 0 0); }
+
+.coverage__cap {
+  margin-top: var(--s-3);
+  color: var(--t-on-light-soft);
+  font-size: 0.5625rem;
+}
+
+.coverage__panel {
+  border-top: 2px solid var(--c-ink);
+  padding-top: var(--s-4);
+}
+
+.coverage__panel-h { color: var(--c-ink); margin-bottom: var(--s-4); }
+
+/* Nine areas resolve into an exact 3x3 — no orphan cell to explain away. */
+.coverage__areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule-light);
+  border: 1px solid var(--rule-light);
+  margin-bottom: var(--s-5);
+}
+
+.coverage__area {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 100%;
+  padding: 0.7rem 0.7rem;
+  background: var(--c-white);
+  font-size: 0.8rem;
+  font-weight: var(--fw-med);
+  white-space: nowrap;
+  transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+}
+
+.coverage__area svg { flex: none; color: var(--rule-light-strong); transition: color var(--dur-hover) var(--ease-out); }
+
+.coverage__areas li:hover .coverage__area { background: var(--c-ink); color: var(--t-on-dark); }
+.coverage__areas li:hover .coverage__area svg { color: var(--c-accent); }
+
+.coverage__base { max-width: 46ch; }
+.coverage__tel { font-weight: var(--fw-bold); color: var(--c-ink); }
+
+@media (max-width: 900px) {
+  .coverage__split { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverage__frame { transition: none; clip-path: inset(0 0 0 0); }
+}
+
+/* --------------------------------------------------------------------------
+   STORY — split narrative with a sticky photo stack + editorial pull-quote
+   -------------------------------------------------------------------------- */
+
+.story { background: var(--c-paper); }
+
+.story__split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.75rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.story__aside { position: sticky; top: 120px; }
+
+.story__stack { position: relative; padding-bottom: 62px; }
+
+.story__photo--main img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.story__photo--inset {
+  position: absolute;
+  right: -18px;
+  bottom: 18px;
+  width: 46%;
+  border: 6px solid var(--c-paper);
+  box-shadow: var(--sh-card);
+}
+
+.story__photo--inset img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.story__stamp {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  color: var(--t-on-light-soft);
+  font-size: 0.5625rem;
+}
+
+.story__h2 { margin-bottom: clamp(1.25rem, 2.4vw, 1.85rem); }
+
+.story__p {
+  font-size: 1.0325rem;
+  line-height: 1.72;
+  color: var(--t-on-light-soft);
+  max-width: 56ch;
+  margin-bottom: var(--s-5);
+}
+
+/* The pull-quote is set in a genuinely different voice from the body text,
+   not just a larger version of it. */
+.story__quote {
+  position: relative;
+  margin-block: clamp(1.75rem, 3.4vw, 2.75rem);
+  padding-top: var(--s-5);
+}
+
+.story__quote-lume { position: absolute; top: 0; left: 0; }
+
+.story__quote blockquote {
+  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
+  font-weight: var(--fw-display);
+  line-height: 1.16;
+  letter-spacing: var(--tr-display);
+  color: var(--c-ink);
+  /* em, not ch — ch would resolve against the figure's body font-size. */
+  max-width: 17em;
+  text-wrap: balance;
+}
+
+@media (max-width: 900px) {
+  .story__split { grid-template-columns: minmax(0, 1fr); }
+  .story__aside { position: static; }
+  .story__stack { padding-bottom: 48px; max-width: 460px; }
+  .story__quote { max-width: 30ch; }
+}
+
+/* --------------------------------------------------------------------------
+   FAQ — classic accordion, minimal line-divided.
+   Deliberately text-only: this is the page's quiet moment, placed between
+   three image-led sections and the final ask.
+   -------------------------------------------------------------------------- */
+
+.faq { background: var(--c-white); }
+
+.faq__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.faq__h2 { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+
+.faq__list { border-top: 1px solid var(--rule-light); }
+
+.faq__row { border-bottom: 1px solid var(--rule-light); }
+
+.faq__q { margin: 0; }
+
+.faq__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  width: 100%;
+  padding: clamp(1rem, 2vw, 1.35rem) 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--c-ink);
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+.faq__q-text {
+  font-size: clamp(0.985rem, 1.25vw, 1.1rem);
+  font-weight: var(--fw-bold);
+  line-height: 1.35;
+  letter-spacing: -0.014em;
+}
+
+.faq__trigger:hover { color: var(--c-accent-deep); }
+
+.faq__mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 1px solid var(--rule-light-strong);
+  border-radius: var(--radius);
+  transition:
+    transform var(--dur-micro) var(--ease-soft),
+    border-color var(--dur-micro) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+
+.faq__trigger:hover .faq__mark { border-color: var(--c-accent); }
+
+.faq__row.is-open .faq__mark {
+  transform: rotate(135deg);
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: var(--c-ink);
+}
+
+.faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 340ms var(--ease-soft);
+}
+
+.faq__row.is-open .faq__panel { grid-template-rows: 1fr; }
+
+.faq__panel-inner { overflow: hidden; }
+
+.faq__panel-inner p {
+  font-size: 0.955rem;
+  line-height: 1.68;
+  color: var(--t-on-light-soft);
+  max-width: 62ch;
+  padding-right: var(--s-6);
+  padding-bottom: clamp(1rem, 2vw, 1.4rem);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+
+.faq__row.is-open .faq__panel-inner p { opacity: 1; transition-delay: 120ms; }
+
+/* Left hairline that thickens on the open row — the only structure in a
+   section that otherwise has none. */
+.faq__row { position: relative; padding-left: var(--s-4); }
+
+.faq__row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--c-accent);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 320ms var(--ease-quart);
+}
+
+.faq__row.is-open::before { transform: scaleY(1); }
+
+.faq__aside {
+  background: var(--c-paper);
+  border-top: 2px solid var(--c-ink);
+  padding: clamp(1.25rem, 2.4vw, 1.6rem);
+  position: sticky;
+  top: 120px;
+}
+
+.faq__aside-h {
+  font-size: 1.08rem;
+  font-weight: var(--fw-display);
+  letter-spacing: var(--tr-display);
+  margin-bottom: var(--s-2);
+}
+
+.faq__aside-p {
+  font-size: 0.885rem;
+  line-height: 1.6;
+  color: var(--t-on-light-soft);
+  margin-bottom: var(--s-4);
+}
+
+.faq__aside-btn { width: 100%; margin-bottom: var(--s-3); }
+.faq__aside-note { font-size: 0.72rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__panel, .faq__mark, .faq__row::before, .faq__panel-inner p { transition: none; }
+}
+
+@media (max-width: 900px) {
+  .faq__body { grid-template-columns: minmax(0, 1fr); }
+  .faq__aside { position: static; max-width: 420px; }
+}
+
+/* --------------------------------------------------------------------------
+   FINAL CTA — full-bleed photo, foreground panel, fused to the footer
+   -------------------------------------------------------------------------- */
+
+.finalcta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--c-ink);
+  color: var(--t-on-dark);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.finalcta__bg { position: absolute; inset: 0; z-index: -2; }
+
+.finalcta__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 34% 46%; }
+
+.finalcta__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(95deg, rgba(17, 17, 17, 0.93) 16%, rgba(17, 17, 17, 0.55) 52%, rgba(17, 17, 17, 0.9) 100%),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.42), rgba(17, 17, 17, 0.86));
+}
+
+.finalcta__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.finalcta__h2 { margin-block: var(--s-4) var(--s-4); max-width: 15ch; }
+
+.finalcta__sub {
+  font-size: var(--fs-lede);
+  line-height: 1.58;
+  color: var(--t-on-dark-soft);
+  max-width: 44ch;
+}
+
+.finalcta__panel {
+  background: rgba(33, 37, 43, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--rule-dark);
+  border-top: 2px solid var(--c-accent);
+  padding: clamp(1.4rem, 2.8vw, 2rem);
+}
+
+.finalcta__tel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-bottom: var(--s-4);
+  margin-bottom: var(--s-4);
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.finalcta__tel-label { color: var(--t-on-dark-faint); }
+
+.finalcta__tel-num {
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  font-weight: var(--fw-display);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  transition: color var(--dur-hover) var(--ease-out);
+}
+
+.finalcta__tel:hover .finalcta__tel-num { color: var(--c-accent); }
+
+.finalcta__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+
+.finalcta__alt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--fs-micro);
+  color: var(--t-on-dark-soft);
+  margin-bottom: var(--s-3);
+}
+
+.finalcta__note { font-size: 0.7rem; color: var(--t-on-dark-faint); }
+
+@media (max-width: 900px) {
+  .finalcta__inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 420px) {
+  .finalcta__actions { grid-template-columns: 1fr; }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile sticky call bar
+   -------------------------------------------------------------------------- */
+
+.stickycall {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  display: none;
+  padding: 0.5rem var(--gutter) calc(0.5rem + env(safe-area-inset-bottom));
+  background: rgba(17, 17, 17, 0.82);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border-top: 1px solid var(--rule-dark);
+  transform: translateY(110%);
+  transition: transform 380ms var(--ease-quart);
+}
+
+.stickycall.is-visible { transform: none; }
+
+.stickycall__link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: var(--c-accent);
+  color: var(--c-ink);
+  border-radius: var(--radius);
+  padding: 0.62rem 0.9rem;
+}
+
+.stickycall__icon { display: grid; place-items: center; flex: none; }
+
+.stickycall__text { display: flex; flex-direction: column; gap: 1px; }
+.stickycall__label { font-size: 0.5625rem; opacity: 0.7; }
+.stickycall__num { font-size: 1.02rem; font-weight: var(--fw-display); letter-spacing: -0.02em; }
+
+@media (max-width: 900px) {
+  .stickycall { display: block; }
+  body { padding-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stickycall { transition: none; }
+}
+
+/* The services grid's sixth cell — a dark counterweight that keeps the row
+   complete and carries the services the five cards don't name. */
+.svc--more {
+  display: flex;
+  flex-direction: column;
+  background: var(--c-ink);
+  color: var(--t-on-dark);
+}
+
+.svc--more:hover { --svc-y: 0px; box-shadow: none; }
+.svc--more::before { background: var(--c-accent); }
+.svc--more:hover::before { transform: scaleX(1); }
+
+.svc--more__title { color: var(--t-on-dark); }
+.svc--more__body { color: var(--t-on-dark-soft); margin-bottom: var(--s-4); }
+
+.svc--more__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+  color: var(--c-accent);
+}
+
+.svc--more__link svg { transition: transform var(--dur-micro) var(--ease-out); }
+.svc--more__link:hover svg { transform: translate(2px, -2px); }
+
+/* ==========================================================================
+   Pass 1 — elevation sweep
+   ========================================================================== */
+
+/* Why Us: the hatch was invisible at 0.045. Pulled up until it actually reads
+   as a drawn field behind the copy, and angled to echo the conduit runs. */
+.why__texture {
+  background-image:
+    repeating-linear-gradient(
+      -66deg,
+      rgba(17, 17, 17, 0.085) 0 1px,
+      transparent 1px 20px
+    );
+  -webkit-mask-image: radial-gradient(ellipse 85% 78% at 104% 46%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 85% 78% at 104% 46%, #000 0%, transparent 72%);
+}
+
+/* Services spotlight: the three beats need spacing of their own now that the
+   copy block is no longer one element. */
+.spot__copy { display: flex; flex-direction: column; align-items: flex-start; }
+.spot__copy > a { margin-top: var(--s-2); }
+
+/* Story: layered parallax drift. The two photos separate slightly as the
+   stack passes through the viewport — the page's one parallax moment. */
+.story__photo--main { transform: translateY(calc(var(--p, 0) * -14px)); }
+.story__photo--inset { transform: translateY(calc(var(--p, 0) * 26px)); }
+.story__stamp { transform: translateY(calc(var(--p, 0) * 10px)); }
+
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .story__photo--main,
+  .story__photo--inset,
+  .story__stamp { transform: none; }
+}
+
+/* FAQ: the open row keeps a faint field behind it so it stays anchored while
+   the answer is being read. */
+.faq__row.is-open {
+  background: linear-gradient(to right, rgba(144, 190, 4, 0.045), rgba(144, 190, 4, 0));
+}
+
+.faq__row { transition: background-color var(--dur-hover) var(--ease-out); }
+
+/* Pass 2 — Coverage's intro row runs the full width so the section stops
+   reading as a half-empty band beside its neighbours. */
+.coverage__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+  align-items: start;
+}
+
+.coverage__lede { margin-top: 0; }
+
+.coverage__count {
+  margin-top: var(--s-3);
+  color: var(--t-on-light-soft);
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.coverage__count .t-num {
+  font-size: 1.35rem;
+  font-weight: var(--fw-display);
+  letter-spacing: -0.03em;
+  color: var(--c-accent-deep);
+}
+
+@media (max-width: 780px) {
+  .coverage__intro { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+
+/* Nine nowrap place names in three columns get tight on a phone; the repeated
+   pin adds nothing at that size, so it goes and the names get the room. */
+@media (max-width: 560px) {
+  .coverage__area svg { display: none; }
+  .coverage__area { padding-inline: 0.55rem; font-size: 0.775rem; }
+}

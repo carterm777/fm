@@ -1,0 +1,106 @@
+/* ==========================================================================
+   FM Lighting & Electrical — design tokens
+   Brand values are fixed by the brief. Everything else is derived from them.
+   No hardcoded colour or type values are permitted outside this file.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand colour (extracted from the live site, do not invent) -------- */
+  --c-ink: #111111;        /* primary / dark   */
+  --c-ink-2: #21252b;      /* secondary        */
+  --c-accent: #90be04;     /* accent           */
+  --c-paper: #f4f6f6;      /* light            */
+  --c-white: #ffffff;
+
+  /* ---- Derived tones: tints & shades of the five above ------------------- */
+  --c-ink-3: #2e343c;      /* raised surface on dark */
+  --c-ink-4: #3d444e;      /* hairline on dark       */
+  --c-accent-deep: #4f6900; /* accent shifted dark enough for text on light */
+  --c-accent-wash: rgba(144, 190, 4, 0.12);
+  --c-paper-2: #e7ebeb;    /* paper, one step down   */
+
+  /* Text */
+  --t-on-dark: #ffffff;
+  --t-on-dark-soft: rgba(255, 255, 255, 0.68);
+  --t-on-dark-faint: rgba(255, 255, 255, 0.42);
+  --t-on-light: #111111;
+  --t-on-light-soft: #4a5158;
+
+  /* Rules */
+  --rule-light: rgba(17, 17, 17, 0.12);
+  --rule-light-strong: rgba(17, 17, 17, 0.24);
+  --rule-dark: rgba(255, 255, 255, 0.13);
+  --rule-dark-strong: rgba(255, 255, 255, 0.26);
+
+  /* The one non-brand hue on the page: lamp-light spill.
+     It is a lighting effect belonging to the subject, never a UI colour. */
+  --glow-warm: 255, 214, 150;
+  --glow-cool: 220, 240, 255;
+
+  /* ---- Type: Open Sans across all roles, separated by treatment ---------- */
+  --font: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --fs-h1: clamp(2.1rem, 4.4vw, 3.65rem);
+  --fs-h2: clamp(1.75rem, 3.1vw, 2.7rem);
+  --fs-h3: clamp(1.02rem, 1.15vw, 1.2rem);
+  --fs-display-xl: clamp(2.6rem, 6vw, 5rem);   /* pull-quote / spotlight     */
+  --fs-lede: clamp(1rem, 1.25vw, 1.15rem);
+  --fs-body: 1.0325rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.78rem;
+  --fs-label: 0.6875rem;                        /* the panel-schedule face   */
+
+  --lh-display: 1.03;
+  --lh-heading: 1.16;
+  --lh-body: 1.62;
+
+  --tr-display: -0.028em;   /* tight, heavy display                          */
+  --tr-label: 0.19em;       /* wide, small utility — the deliberate contrast  */
+
+  --fw-body: 400;
+  --fw-med: 600;
+  --fw-bold: 700;
+  --fw-display: 800;
+
+  /* ---- Space: 4px base --------------------------------------------------- */
+  --s-1: 0.25rem;  --s-2: 0.5rem;   --s-3: 0.75rem;  --s-4: 1rem;
+  --s-5: 1.5rem;   --s-6: 2rem;     --s-7: 2.5rem;   --s-8: 3rem;
+  --s-9: 4rem;     --s-10: 5rem;    --s-11: 6.5rem;
+
+  /* ---- Structure --------------------------------------------------------- */
+  --wrap: 1260px;
+  --wrap-tight: 940px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --rail: 148px;           /* the narrow label column of the page grid */
+
+  --radius: 2px;           /* near-square: instrument, not app */
+  --radius-lg: 4px;
+
+  /* Section rhythm is driven by variables so a section-level class and an
+     element-level class can never fight over the same padding declaration. */
+  --sec-pt: clamp(4rem, 7vw, 7rem);
+  --sec-pb: clamp(4rem, 7vw, 7rem);
+
+  /* ---- Depth -------------------------------------------------------------- */
+  --sh-card: 0 1px 2px rgba(17, 17, 17, 0.05), 0 12px 28px -18px rgba(17, 17, 17, 0.35);
+  --sh-lift: 0 2px 4px rgba(17, 17, 17, 0.06), 0 26px 46px -22px rgba(17, 17, 17, 0.42);
+  --sh-panel: 0 40px 80px -40px rgba(0, 0, 0, 0.85), 0 2px 0 rgba(255, 255, 255, 0.05) inset;
+
+  /* ---- Motion ------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-quart: cubic-bezier(0.16, 0.84, 0.44, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-micro: 220ms;
+  --dur-hover: 280ms;
+  --dur-enter: 620ms;
+  --dur-slow: 820ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 1ms;
+    --dur-hover: 1ms;
+    --dur-enter: 1ms;
+    --dur-slow: 1ms;
+  }
+}

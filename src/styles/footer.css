@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Footer — mega footer, dark contrast band, with the RCP grid closing the
+   loop back to the hero.
+   ========================================================================== */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-ink);
+  color: var(--t-on-dark);
+  padding-top: clamp(3rem, 5.5vw, 4.5rem);
+}
+
+.footer__grid {
+  --rcp-line: rgba(255, 255, 255, 0.045);
+  --rcp-size: 76px;
+  --rcp-mask: radial-gradient(ellipse 70% 80% at 20% 0%, #000 0%, transparent 80%);
+}
+
+.footer__cols {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 3.25rem);
+  padding-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.footer__col--brand { max-width: 42ch; }
+
+.footer__mission {
+  margin-top: var(--s-5);
+  font-size: 0.87rem;
+  line-height: 1.68;
+  color: var(--t-on-dark-soft);
+}
+
+.footer__social { display: flex; gap: var(--s-2); margin-top: var(--s-5); }
+
+.footer__social-link {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--rule-dark);
+  border-radius: var(--radius);
+  color: var(--t-on-dark-soft);
+  transition:
+    transform var(--dur-hover) var(--ease-quart),
+    color var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out);
+}
+
+.footer__social-link:hover {
+  transform: translateY(-3px);
+  color: var(--c-ink);
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+}
+
+.footer__h {
+  color: var(--t-on-dark);
+  padding-bottom: var(--s-3);
+  margin-bottom: var(--s-4);
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.footer__links { display: flex; flex-direction: column; gap: 0.55rem; align-items: flex-start; }
+
+.footer__link {
+  font-size: 0.855rem;
+  color: var(--t-on-dark-soft);
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+.footer__link:hover { color: var(--t-on-dark); }
+
+.footer__address { display: flex; flex-direction: column; gap: 0.7rem; font-style: normal; }
+
+.footer__addr-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.855rem;
+  line-height: 1.5;
+  color: var(--t-on-dark-soft);
+}
+
+.footer__addr-line svg { color: var(--c-accent); flex: none; margin-top: 2px; }
+
+.footer__base {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--rule-dark);
+}
+
+.footer__fine { font-size: 0.72rem; color: var(--t-on-dark-faint); }
+
+.footer__fine--demo {
+  border: 1px dashed var(--rule-dark-strong);
+  padding: 0.28rem 0.5rem;
+}
+
+/* Back-to-top */
+.totop {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 85;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--c-ink-2);
+  border: 1px solid var(--rule-dark-strong);
+  border-radius: var(--radius);
+  color: var(--t-on-dark);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-hover) var(--ease-out),
+    transform var(--dur-hover) var(--ease-out),
+    visibility 0s linear var(--dur-hover),
+    background-color var(--dur-hover) var(--ease-out);
+}
+
+.totop.is-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.totop:hover { background: var(--c-accent); color: var(--c-ink); border-color: var(--c-accent); }
+
+@media (max-width: 1000px) {
+  .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer__col--brand { grid-column: 1 / -1; max-width: 56ch; }
+}
+
+@media (max-width: 900px) {
+  /* The sticky call bar owns the bottom-right corner on phones. */
+  .totop { display: none; }
+  .footer { padding-bottom: 68px; }
+}
+
+@media (max-width: 560px) {
+  .footer__cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__social-link, .totop { transition-duration: 1ms; }
+  .footer__social-link:hover { transform: none; }
+}

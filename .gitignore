@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.tmp/
+.vercel/
+
+# Local-only working assets, not part of the deployed site
+Images/
+section-style-repo-animation+/
